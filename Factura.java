@@ -1,23 +1,31 @@
 public class Factura {
 
-    public static double calcularPrecioTotal(double precio, int cantidad) {
-        double total = precio * cantidad;
-        if (cantidad > 10) {
-            total = total - (total * 0.1);
-        }
-        return total;
+    public static double calcularSubtotal(double precioUnitario, int cantidad) {
+        return precioUnitario * cantidad;
     }
 
-    public static void imprimirFactura(String nombre, double precio, int cantidad) {
-        double total = calcularPrecioTotal(precio, cantidad);
+    public static double aplicarDescuento(double subtotal, int cantidad) {
+        if (cantidad > 10) {
+            return subtotal - (subtotal * 0.10);
+        }
+        return subtotal;
+    }
 
-        System.out.println("Cliente: " + nombre);
+    public static double calcularPrecioTotal(double precioUnitario, int cantidad) {
+        double subtotal = calcularSubtotal(precioUnitario, cantidad);
+        return aplicarDescuento(subtotal, cantidad);
+    }
+
+    public static void mostrarFactura(String nombreCliente, double precioUnitario, int cantidad) {
+        double totalFinal = calcularPrecioTotal(precioUnitario, cantidad);
+
+        System.out.println("Cliente: " + nombreCliente);
         System.out.println("Cantidad: " + cantidad);
-        System.out.println("Precio unitario: " + precio);
-        System.out.println("Total a pagar: " + total);
+        System.out.println("Precio unitario: " + precioUnitario);
+        System.out.println("Total a pagar: " + totalFinal);
     }
 
     public static void main(String[] args) {
-        imprimirFactura("Juan", 15.0, 12);
+        mostrarFactura("Juan", 15.0, 12);
     }
 }
